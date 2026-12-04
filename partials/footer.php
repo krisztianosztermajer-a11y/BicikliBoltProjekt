@@ -1,0 +1,1 @@
+<footer><div><strong><?= h(SITE_NAME) ?></strong><p>Alkatrészek és kiegészítők minden bringásnak.</p></div><span>© <?= date('Y') ?> <?= h(SITE_NAME) ?></span></footer>

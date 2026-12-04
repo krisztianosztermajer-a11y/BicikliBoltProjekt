@@ -1,0 +1,1 @@
+<?php require_once 'config.php';require_admin();verify_csrf();$id=(int)($_POST['id']??0);$s=db()->prepare('UPDATE products SET active=0 WHERE id=?');$s->execute([$id]);flash('A termék inaktiválva lett. A korábbi rendelések adatai megmaradnak.');redirect('admin.php?tab=products');

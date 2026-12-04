@@ -1,0 +1,1 @@
+<?php require_once 'config.php';$_SESSION=[];session_regenerate_id(true);flash('Sikeresen kijelentkeztél.');redirect('index.php');

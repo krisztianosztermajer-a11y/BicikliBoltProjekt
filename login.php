@@ -1,0 +1,7 @@
+<?php
+require_once 'config.php';if(user())redirect('account.php');$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$email=strtolower(trim($_POST['email']??''));$pass=$_POST['password']??'';$s=db()->prepare('SELECT id,name,email,password_hash,role FROM users WHERE email=?');$s->execute([$email]);$u=$s->fetch();
+ if($u&&password_verify($pass,$u['password_hash'])){session_regenerate_id(true);$_SESSION['user']=['id'=>(int)$u['id'],'name'=>$u['name'],'email'=>$u['email'],'role'=>$u['role']];redirect(is_admin()?'admin.php':'account.php');}
+ $error='Hibás e-mail cím vagy jelszó.';
+}
+?><!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Belépés – <?= h(SITE_NAME) ?></title><link rel="stylesheet" href="assets/style.css"></head><body><?php include 'partials/header.php'; ?><main class="auth-wrap"><form class="auth-card" method="post"><?= csrf_field() ?><p class="eyebrow">JÓ ÚJRA LÁTNI</p><h1>Bejelentkezés</h1><?php if($error): ?><div class="alert error"><?= h($error) ?></div><?php endif; ?><label>E-mail cím<input type="email" name="email" required value="<?= h($_POST['email']??'') ?>"></label><label>Jelszó<input type="password" name="password" required></label><button class="btn full">Belépés</button><p class="auth-foot">Még nincs fiókod? <a href="register.php">Regisztrálj</a></p></form></main><?php include 'partials/footer.php'; ?></body></html>
